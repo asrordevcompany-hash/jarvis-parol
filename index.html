@@ -1,49 +1,177 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Jarvis - parol</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Jarvis</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
- :root{--bg:var(--tg-theme-bg-color,#17212b);--tx:var(--tg-theme-text-color,#f5f5f5);
-       --hint:var(--tg-theme-hint-color,#8a9aa9);--btn:var(--tg-theme-button-color,#2ea6ff);
-       --btx:var(--tg-theme-button-text-color,#fff);--sec:var(--tg-theme-secondary-bg-color,#0e1621)}
- *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
-   font:16px -apple-system,Segoe UI,Roboto,sans-serif}
- .q{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ :root{--bg:var(--tg-theme-bg-color,#0f1720);--tx:var(--tg-theme-text-color,#f3f5f7);
+   --hint:var(--tg-theme-hint-color,#8a9aa9);--btn:var(--tg-theme-button-color,#2ea6ff);
+   --btx:var(--tg-theme-button-text-color,#fff);--card:var(--tg-theme-secondary-bg-color,#18222d);
+   --line:rgba(127,127,127,.16)}
+ *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);
+   font:15px -apple-system,"Segoe UI",Roboto,sans-serif}
+ .yoq{display:none!important}
+ /* ---------- parol */
+ .q{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:28px 22px;gap:16px}
- .qulf{font-size:52px} h1{margin:0;font-size:20px;font-weight:600}
- p{margin:0;color:var(--hint);font-size:14px;text-align:center}
+ .qulf{font-size:56px;animation:t 2.4s ease-in-out infinite}
+ @keyframes t{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+ h1{margin:0;font-size:21px;font-weight:700}
+ .izoh{margin:0;color:var(--hint);font-size:14px;text-align:center;max-width:340px}
  .m{position:relative;width:100%;max-width:340px}
- input{width:100%;padding:15px 48px 15px 16px;border-radius:12px;border:1px solid #2b3a4a;
-       background:var(--sec);color:var(--tx);font-size:20px;letter-spacing:3px;outline:none}
+ input{width:100%;padding:15px 48px 15px 16px;border-radius:14px;border:1px solid var(--line);
+   background:var(--card);color:var(--tx);font-size:20px;letter-spacing:3px;outline:none}
  input:focus{border-color:var(--btn)}
  .koz{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;
-      color:var(--hint);font-size:20px;cursor:pointer;padding:6px}
- button.k{width:100%;max-width:340px;padding:15px;border:0;border-radius:12px;background:var(--btn);
-          color:var(--btx);font-size:17px;font-weight:600;cursor:pointer}
+   color:var(--hint);font-size:20px;padding:6px}
+ .katta{width:100%;max-width:340px;padding:15px;border:0;border-radius:14px;background:var(--btn);
+   color:var(--btx);font-size:17px;font-weight:600}
  .x{color:#ff6b6b;font-size:13px;min-height:16px}
-</style></head><body><div class="q">
+ /* ---------- ilova (menyu) */
+ .ilova{padding:max(14px,env(safe-area-inset-top)) 16px 96px;max-width:560px;margin:0 auto}
+ .bosh{display:flex;align-items:center;gap:12px;margin:6px 2px 18px}
+ .av{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:800;
+   font-size:22px;color:#fff;background:linear-gradient(135deg,#2ea6ff,#8b5cf6);
+   box-shadow:0 6px 18px rgba(46,166,255,.35)}
+ .bosh b{display:block;font-size:19px} .bosh span{color:var(--hint);font-size:13px}
+ .sana{margin-left:auto;text-align:right;color:var(--hint);font-size:12px}
+ .tez{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+ .tz{border-radius:18px;padding:16px 14px;min-height:96px;display:flex;flex-direction:column;
+   justify-content:space-between;color:#fff;border:0;text-align:left;font:inherit;
+   box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .12s}
+ .tz:active,.qt:active{transform:scale(.97)} .tz i{font-style:normal;font-size:26px}
+ .tz b{font-size:14.5px;line-height:1.2}
+ .g{margin:0 4px 8px;color:var(--hint);font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+ .ro{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line)}
+ .qt{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;background:none;border:0;
+   border-bottom:1px solid var(--line);color:var(--tx);font:inherit;text-align:left;transition:transform .12s}
+ .qt:last-child{border-bottom:0}
+ .bel{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;flex:none}
+ .qt b{display:block;font-weight:600;font-size:15px} .qt small{color:var(--hint);font-size:12.5px}
+ .qt .o{margin-left:auto;color:var(--hint);font-size:18px}
+ .past{position:fixed;left:0;right:0;bottom:0;padding:10px 16px max(12px,env(safe-area-inset-bottom));
+   background:linear-gradient(transparent,var(--bg) 35%)}
+ .past button{width:100%;max-width:560px;display:block;margin:0 auto;padding:14px;border-radius:14px;
+   border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:600;font-size:15px}
+</style></head><body>
+
+<!-- ===================== PAROL ===================== -->
+<div class="q yoq" id="parol">
  <div class="qulf">&#128274;</div><h1>Jarvis boti qulflangan</h1>
- <p>Parolni kiriting. U chatda ko'rinmaydi, bu sahifada saqlanmaydi va to'g'ridan-to'g'ri Telegram orqali botingizga boradi.</p>
+ <p class="izoh">Parolni kiriting. U chatda ko'rinmaydi, bu sahifada saqlanmaydi va to'g'ridan-to'g'ri Telegram orqali botingizga boradi.</p>
  <form class="m" id="f" autocomplete="off">
   <input id="p" type="password" autocomplete="off" autocapitalize="off" autocorrect="off"
-         spellcheck="false" placeholder="Parol" autofocus>
+         spellcheck="false" placeholder="Parol">
   <button type="button" class="koz" id="k" aria-label="Ko'rsatish">&#128065;</button>
  </form>
  <div class="x" id="x"></div>
- <button class="k" id="b" type="button">&#128275; Kirish</button>
+ <button class="katta" id="b" type="button">&#128275; Kirish</button>
 </div>
+
+<!-- ===================== ILOVA ===================== -->
+<div class="ilova yoq" id="ilova">
+ <div class="bosh"><div class="av">J</div>
+  <div><b id="salom">Assalomu alaykum!</b><span>Jarvis ovozli yordamchi</span></div>
+  <div class="sana" id="sana"></div></div>
+ <div class="tez" id="tez"></div>
+ <div id="guruhlar"></div>
+</div>
+<div class="past yoq" id="pastq"><button id="qulfla">&#128274; Botni qulflash</button></div>
+
 <script>
- const tg = window.Telegram && Telegram.WebApp; if (tg) { tg.ready(); tg.expand(); }
- const p = document.getElementById('p');
- document.getElementById('k').onclick = () => { p.type = p.type === 'password' ? 'text' : 'password'; p.focus(); };
- function yubor(){
-   const v = p.value; if (!v) { document.getElementById('x').textContent = 'Parolni kiriting'; return; }
-   if (!tg || !tg.sendData) { document.getElementById('x').textContent = 'Faqat Telegram ichida ishlaydi'; return; }
-   tg.sendData(JSON.stringify({p: v})); p.value = ''; tg.close();
- }
- document.getElementById('b').onclick = yubor;
- document.getElementById('f').onsubmit = e => { e.preventDefault(); yubor(); };
- p.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); yubor(); } });
- setTimeout(() => p.focus(), 250);
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const tit = (t) => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(t || 'light'); } catch (e) {} };
+function yubor(obj){
+  if (!tg || !tg.sendData || !tg.initData) { document.getElementById('x').textContent = 'Faqat Telegram ichida ishlaydi'; return false; }
+  tg.sendData(JSON.stringify(obj)); return true;           // oyna o'zi yopiladi, natija chatga keladi
+}
+const rejim = new URLSearchParams(location.search).get('rejim') || 'parol';
+
+/* ---------------- parol ---------------- */
+if (rejim === 'parol') {
+  document.getElementById('parol').classList.remove('yoq');
+  const p = document.getElementById('p');
+  document.getElementById('k').onclick = () => { p.type = p.type === 'password' ? 'text' : 'password'; p.focus(); };
+  const kir = () => {
+    if (!p.value) { document.getElementById('x').textContent = 'Parolni kiriting'; tit('rigid'); return; }
+    tit('medium'); const v = p.value; if (yubor({p: v})) p.value = '';
+  };
+  document.getElementById('b').onclick = kir;
+  document.getElementById('f').onsubmit = e => { e.preventDefault(); kir(); };
+  p.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kir(); } });
+  setTimeout(() => p.focus(), 250);
+}
+
+/* ---------------- ilova (bot menyusi) ---------------- */
+const GURUH = {railway:'Railway Observer', xisobot:'Railway Observer', stat:'Railway Observer',
+  royxat:'Railway Observer', tartib:'Railway Observer', xodimlar:'Railway Observer',
+  kuzat:'Railway Observer', mtu:'Railway Observer', hisobot:'Hujjatlar', pdf:'Hujjatlar',
+  suhbat:'Jarvis', tabrik:'Jarvis', tabrik2:'Jarvis', rus:'Jarvis',
+  maxfiy:'Sozlamalar', qollanma:'Sozlamalar', chiq:'Sozlamalar'};
+const IZOH = {railway:"Skrinshotdan kunlik hisobotni to'ldiradi", xisobot:"Rasm va sonlardan hisobot",
+  stat:"Faollik statistikasi jadvali", royxat:"Bugun kim ishda, kim ta'tilda",
+  tartib:"Ta'tildagilarni tepaga chiqaradi", xodimlar:"Umumiy ro'yxat - Excel",
+  kuzat:"Ko'rish, Word, PDF", mtu:"Bugungi hisobot (Excel) + sababsizlar",
+  hisobot:"Kunlik hisobot - Word", pdf:"Kunlik hisobot - PDF", suhbat:"Savol bering",
+  tabrik:"Salyutli, musiqali video", tabrik2:"Oltin 2027, shafaq, bokeh",
+  rus:"Mashq, kartochka, talaffuz", maxfiy:"Fayllarni shifrlab yuborish",
+  qollanma:"Barcha imkoniyatlar", chiq:"Joriy rejimni tugatish"};
+const RANG = {'Railway Observer':'#14b8a6', 'Hujjatlar':'#f59e0b', 'Jarvis':'#8b5cf6',
+  'Sozlamalar':'#64748b', 'Boshqa':'#4f8cff'};
+const TARTIB = ['Railway Observer','Hujjatlar','Jarvis','Sozlamalar','Boshqa'];
+const TEZKOR = [['railway','linear-gradient(135deg,#0ea5a4,#14b8a6)'],['tabrik2','linear-gradient(135deg,#f59e0b,#ef4444)'],
+                ['suhbat','linear-gradient(135deg,#6366f1,#8b5cf6)'],['mtu','linear-gradient(135deg,#2563eb,#2ea6ff)']];
+
+function tugmalar(){
+  try {                                   // bot ro'yxatni manzil oxirida yuboradi (#m=...)
+    const h = new URLSearchParams(location.hash.slice(1)).get('m');
+    if (h) {
+      let s = h.replace(/-/g,'+').replace(/_/g,'/'); while (s.length % 4) s += '=';
+      const b = atob(s);
+      return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+    }
+  } catch (e) {}
+  return [];
+}
+function ajrat(t){                        // "🛤 Railway Observer Kunlik" -> ["🛤", "Railway..."]
+  const m = t.match(/^(\S+)\s+(.*)$/);
+  return (m && !/[A-Za-z0-9Ѐ-ӿ]/.test(m[1])) ? [m[1], m[2]] : ['•', t];
+}
+const bos = (kod) => { tit('medium'); yubor({k: kod}); };
+
+if (rejim === 'menyu') {
+  document.getElementById('ilova').classList.remove('yoq');
+  document.getElementById('pastq').classList.remove('yoq');
+  const s = new Date().getHours();
+  document.getElementById('salom').textContent = s < 12 ? 'Xayrli tong!' : s < 18 ? 'Xayrli kun!' : 'Xayrli kech!';
+  const d = new Date(); document.getElementById('sana').textContent =
+    String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear();
+  const tm = tugmalar(); const bor = Object.fromEntries(tm.map(x => [x[0], x[1]]));
+  const tez = document.getElementById('tez');
+  TEZKOR.filter(([k]) => bor[k]).forEach(([k, fon]) => {
+    const [bel, nom] = ajrat(bor[k]); const b = document.createElement('button');
+    b.className = 'tz'; b.style.background = fon; b.innerHTML = '<i></i><b></b>';
+    b.querySelector('i').textContent = bel; b.querySelector('b').textContent = nom;
+    b.onclick = () => bos(k); tez.appendChild(b);
+  });
+  const gr = {};
+  tm.forEach(([k, t]) => { const g = GURUH[k] || 'Boshqa'; (gr[g] = gr[g] || []).push([k, t]); });
+  const joy = document.getElementById('guruhlar');
+  TARTIB.filter(g => gr[g]).forEach(g => {
+    const sar = document.createElement('div'); sar.className = 'g'; sar.textContent = g; joy.appendChild(sar);
+    const ro = document.createElement('div'); ro.className = 'ro';
+    gr[g].forEach(([k, t]) => {
+      const [bel, nom] = ajrat(t); const b = document.createElement('button'); b.className = 'qt';
+      b.innerHTML = '<span class="bel"></span><span><b></b><small></small></span><span class="o">›</span>';
+      const e = b.querySelector('.bel'); e.textContent = bel; e.style.background = RANG[g] + '26'; e.style.color = RANG[g];
+      b.querySelector('b').textContent = nom; b.querySelector('small').textContent = IZOH[k] || '';
+      b.onclick = () => bos(k); ro.appendChild(b);
+    });
+    joy.appendChild(ro);
+  });
+  if (!tm.length) joy.innerHTML = '<p class="izoh" style="margin:30px auto">Menyuni botdagi «🖥 Jarvis menyu» tugmasi orqali oching.</p>';
+  document.getElementById('qulfla').onclick = () => { tit('heavy'); yubor({k: '#qulf'}); };
+}
 </script></body></html>
