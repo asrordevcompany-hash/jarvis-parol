@@ -84,7 +84,8 @@ const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 const tit = (t) => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(t || 'light'); } catch (e) {} };
 function yubor(obj){
-  if (!tg || !tg.sendData || !tg.initData) { document.getElementById('x').textContent = 'Faqat Telegram ichida ishlaydi'; return false; }
+  if (!tg || !tg.sendData || !tg.platform || tg.platform === 'unknown') {   // klaviatura tugmasidan ochilganda initData bo'sh bo'ladi - bu normal
+    document.getElementById('x').textContent = 'Faqat Telegram ichida ishlaydi'; return false; }
   tg.sendData(JSON.stringify(obj)); return true;           // oyna o'zi yopiladi, natija chatga keladi
 }
 const rejim = new URLSearchParams(location.search).get('rejim') || 'parol';
